@@ -1,0 +1,18 @@
+# Build artifacts
+/everywhere
+/everywhere.exe
+/dist/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea/
+.vscode/
+*.swp
+
+# Go test artifacts
+*.test
+*.out
+coverage.txt
