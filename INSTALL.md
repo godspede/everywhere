@@ -7,8 +7,8 @@ Download from the
 release ships:
 
 - `everywhere_<version>_windows_amd64.zip`
-- `everywhere_<version>_linux_amd64.zip`
-- `everywhere_<version>_linux_arm64.zip`
+- `everywhere_<version>_linux_amd64.tar.gz`
+- `everywhere_<version>_linux_arm64.tar.gz`
 
 Each archive contains the binary, `LICENSE`, and `README.md`. Drop the
 binary somewhere on your `PATH`.

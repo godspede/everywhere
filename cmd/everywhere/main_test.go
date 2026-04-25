@@ -132,9 +132,27 @@ func TestCLI_BadFlag_Exit2(t *testing.T) {
 	cfg, _ := fakeEverythingServer(t, func(w http.ResponseWriter, _ *http.Request) {
 		_ = json.NewEncoder(w).Encode(map[string]any{"totalResults": 0, "results": []any{}})
 	})
+	// Flag after the query: caught by the post-parse interleaved-flag check.
 	_, _, code := runWithArgs("--config", cfg, "search", "*.pdf", "--sort", "bogus")
 	if code != 2 {
+		t.Errorf("exit (flag after query): got %d, want 2", code)
+	}
+}
+
+// TestCLI_BadSort_BeforeQuery_Exit2 covers the real validate() → CodeUsage
+// → mapErr path. TestCLI_BadFlag_Exit2 hits the interleaved-flag guard
+// before flag parsing, so Query.validate() never sees the bad value
+// there.
+func TestCLI_BadSort_BeforeQuery_Exit2(t *testing.T) {
+	cfg, _ := fakeEverythingServer(t, func(w http.ResponseWriter, _ *http.Request) {
+		_ = json.NewEncoder(w).Encode(map[string]any{"totalResults": 0, "results": []any{}})
+	})
+	_, errOut, code := runWithArgs("--config", cfg, "search", "--sort", "bogus", "*.pdf")
+	if code != 2 {
 		t.Errorf("exit: got %d, want 2", code)
+	}
+	if !strings.Contains(errOut, "invalid --sort") {
+		t.Errorf("stderr should mention invalid --sort, got: %q", errOut)
 	}
 }
 

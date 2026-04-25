@@ -4,10 +4,8 @@ package client
 import (
 	"context"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
-	"net"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -162,12 +160,10 @@ func (c *Client) newRequest(ctx context.Context, v url.Values) (*http.Request, e
 }
 
 // classifyTransport maps net/http transport errors to ClientError values.
-// Connect-refused, DNS, and timeouts all become CodeUnreach.
+// Connect-refused, DNS, and timeouts all become CodeUnreach. The error
+// itself is wrapped so callers can errors.As to net.Error if they want
+// to distinguish timeout from connect-refused for retry decisions.
 func classifyTransport(host string, port int, err error) error {
-	var nerr net.Error
-	if errors.As(err, &nerr) && nerr.Timeout() {
-		return unreach(host, port, err)
-	}
 	return unreach(host, port, err)
 }
 
