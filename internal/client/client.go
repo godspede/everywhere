@@ -173,12 +173,15 @@ func classifyTransport(host string, port int, err error) error {
 
 // parseServerHeader extracts a version-ish suffix from a Server header
 // like "ES-Everything/1.4.1.1024". Returns the substring after the first
-// "/", or the whole header if no slash is present.
+// "/", or "" if no slash is present (real Everything 1.4.x sends
+// `Server: Everything HTTP Server` with no version, and echoing the
+// whole header would print "Everything Everything HTTP Server" in the
+// status line).
 func parseServerHeader(s string) string {
 	if i := strings.IndexByte(s, '/'); i >= 0 && i+1 < len(s) {
 		return s[i+1:]
 	}
-	return s
+	return ""
 }
 
 // rawToResults converts an Everything JSON response into []Result.

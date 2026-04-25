@@ -146,6 +146,26 @@ func TestProbe_OK(t *testing.T) {
 	}
 }
 
+func TestProbe_ServerHeaderWithoutVersion(t *testing.T) {
+	// Real Everything (1.4.x) sends `Server: Everything HTTP Server` —
+	// no slash, no version. We should treat that as "no version" rather
+	// than echoing the whole header back as the version string.
+	_, cfg := fakeServer(t, func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Server", "Everything HTTP Server")
+		_ = json.NewEncoder(w).Encode(map[string]any{
+			"totalResults": 0, "results": []any{},
+		})
+	})
+	c := New(cfg)
+	info, err := c.Probe(context.Background())
+	if err != nil {
+		t.Fatalf("Probe: %v", err)
+	}
+	if info.Version != "" {
+		t.Errorf("version: got %q, want empty when header lacks version suffix", info.Version)
+	}
+}
+
 func TestSearch_AuthRequired(t *testing.T) {
 	_, cfg := fakeServer(t, func(w http.ResponseWriter, r *http.Request) {
 		u, p, ok := r.BasicAuth()
