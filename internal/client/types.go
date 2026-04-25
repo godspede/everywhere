@@ -12,10 +12,10 @@ type Result struct {
 	Size int64 `json:"size,omitempty"`
 
 	// Modified is the file's modification time. Zero if not requested.
-	Modified time.Time `json:"modified,omitempty"`
+	Modified time.Time `json:"modified,omitzero"`
 
 	// Created is the file's creation time. Zero if not requested.
-	Created time.Time `json:"created,omitempty"`
+	Created time.Time `json:"created,omitzero"`
 
 	// IsDir is true for directory matches.
 	IsDir bool `json:"is_dir,omitempty"`
