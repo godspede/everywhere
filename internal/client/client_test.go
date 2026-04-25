@@ -78,7 +78,7 @@ func TestSearch_WithColumns_ParsesSizeAndDates(t *testing.T) {
 		if r.URL.Query().Get("date_modified_column") != "1" {
 			t.Errorf("date_modified_column not requested")
 		}
-		// 132514800000000000 is 2021-01-01 UTC in Windows FILETIME.
+		// 132539328000000000 is 2021-01-01 00:00:00 UTC in Windows FILETIME.
 		_ = json.NewEncoder(w).Encode(map[string]any{
 			"totalResults": 1,
 			"results": []map[string]any{{
@@ -86,7 +86,7 @@ func TestSearch_WithColumns_ParsesSizeAndDates(t *testing.T) {
 				"name":          "a.bin",
 				"path":          `D:\x`,
 				"size":          "12345",
-				"date_modified": "132514800000000000",
+				"date_modified": "132539328000000000",
 			}},
 		})
 	})
