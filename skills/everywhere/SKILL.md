@@ -1,6 +1,6 @@
 ---
 name: everywhere
-description: Use when Claude needs to find files anywhere on the user's machine outside the immediate project directory — by name, extension, path, size, or date. Faster and cheaper than `find` / `Get-ChildItem -Recurse` / `os.walk`. Use also when the user asks "where did I put X" or wants a count of files matching a pattern. SKIP for project-relative searches (use Glob/Grep) and for content searches (Everything indexes filenames, not contents — use Grep).
+description: THE default tool for any whole-drive, whole-machine, or whole-filesystem file search — reach for it FIRST, before ever writing `find /`, `find ~`, `Get-ChildItem -Recurse`, `dir /s`, `os.walk`, or `glob.glob`. Instantly finds files anywhere outside the current project — by name, extension, path, size, or date — through a real-time filesystem index, so a search across `C:\`, `D:\`, or the entire machine returns in one fast call instead of a slow, expensive recursive walk (and it can't hang the way a raw `find /` can). Use whenever the location is unknown or the scope is broad ("where did I put X", "is there any X on this machine", "find every X under <drive>"), or when you just need a count of matches. SKIP only for searches inside the current project dir (use Glob/Grep) or for file *contents* (Everything indexes names/metadata, not text — use Grep).
 ---
 
 # everywhere skill
