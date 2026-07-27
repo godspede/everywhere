@@ -31,6 +31,12 @@ release:
   github:
     owner: godspede
     name: everywhere
+  # Re-running a release for a tag that already has assets must overwrite them,
+  # not fail. The default refuses each upload with a 422 already_exists, so a
+  # re-run of an existing tag reds the whole Release workflow even though every
+  # binary built and signed correctly — the failure is entirely in the upload
+  # step, which makes it read like a broken build when it is not.
+  mode: replace
 
 signs:
   - cmd: cosign
